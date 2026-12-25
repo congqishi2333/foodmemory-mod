@@ -1,0 +1,13 @@
+{
+  "item.foodmemory.golden_feather": "金羽毛",
+  "item.foodmemory.past_memory": "过往的记忆",
+  "message.foodmemory.need_offhand": "副手需要持有消耗品: %s",
+  "message.foodmemory.no_recorded_food": "你还没有可记录的食物记忆。",
+  "message.foodmemory.recorded": "已记录 %s 个食物到过往的记忆。",
+  "message.foodmemory.memory_empty": "这份记忆是空的。",
+  "message.foodmemory.familiar_taste": "这些食物你记忆犹新",
+  "message.foodmemory.restored": "过往的记忆唤醒了 %s 种食物的味道。",
+  "tooltip.foodmemory.count": "记录食物: %s",
+  "tooltip.foodmemory.more": "...还有 %s 个",
+  "tooltip.foodmemory.use": "潜行右键使用，补回未记录的食物"
+}

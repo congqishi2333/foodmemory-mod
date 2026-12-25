@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="foodmemory"
+version="1.0.0"
+displayName="Food Memory"
+authors="Yu"
+description='''
+Use a Golden Feather and paper on a bookshelf to record recent eaten foods into a Past Memory item, then restore missing foods later to regain food diversity.
+'''
+
+[[dependencies.foodmemory]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.foodmemory]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.foodmemory]]
+modId="solonion"
+type="required"
+versionRange="[0,)"
+ordering="AFTER"
+side="BOTH"
