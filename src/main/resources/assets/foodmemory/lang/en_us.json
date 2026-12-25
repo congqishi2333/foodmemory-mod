@@ -1,9 +1,9 @@
-{
+﻿{
   "item.foodmemory.golden_feather": "Golden Feather",
   "item.foodmemory.past_memory": "Past Memory",
   "message.foodmemory.need_offhand": "Need consume item in offhand: %s",
   "message.foodmemory.no_recorded_food": "You have no recorded food to store.",
-  "message.foodmemory.recorded": "Recorded %s food(s) into Past Memory.",
+  "message.foodmemory.recorded": "Consumed %2$s item(s) and recorded %1$s food(s) into Past Memory.",
   "message.foodmemory.memory_empty": "This memory is empty.",
   "message.foodmemory.familiar_taste": "These foods are still vivid in your memory",
   "message.foodmemory.restored": "Past Memory restored %s food(s).",

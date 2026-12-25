@@ -1,4 +1,4 @@
-package com.yu.foodmemory;
+﻿package com.yu.foodmemory;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -42,16 +43,19 @@ public final class FoodMemoryEvents {
         if (!isBookshelf(state)) return;
 
         ResourceLocation consumeId = FoodMemoryConfig.consumeItemId();
-        if (!BuiltInRegistries.ITEM.getKey(off.getItem()).equals(consumeId)) {
+        if (!isExpectedConsumeItem(off, consumeId)) {
             // Only intervene when golden feather + bookshelf sneak-use is attempted; show hint.
-            player.displayClientMessage(Component.translatable("message.foodmemory.need_offhand", consumeId.toString()).withStyle(ChatFormatting.RED), true);
+            Component itemName = getConsumeItemName(consumeId);
+            player.displayClientMessage(Component.translatable("message.foodmemory.need_offhand", itemName).withStyle(ChatFormatting.RED), true);
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.SUCCESS);
             return;
         }
 
         FoodPlayerData foodData = SOLOnionAPI.getFoodCapability(player);
-        int want = Math.max(1, FoodMemoryConfig.FOODS_PER_CONSUME.get());
+        int perConsume = Math.max(1, FoodMemoryConfig.FOODS_PER_CONSUME.get());
+        int consumeCount = Math.max(1, off.getCount());
+        int want = Math.max(1, perConsume * consumeCount);
         List<ItemStack> recent = collectRecentFoods(player, foodData, want);
         if (recent.isEmpty()) {
             player.displayClientMessage(Component.translatable("message.foodmemory.no_recorded_food").withStyle(ChatFormatting.RED), true);
@@ -61,7 +65,7 @@ public final class FoodMemoryEvents {
         }
 
         if (!player.getAbilities().instabuild) {
-            off.shrink(1);
+            off.shrink(consumeCount); // consume all at once
         }
 
         ItemStack memory = PastMemoryItem.createMemory(recent, player.registryAccess());
@@ -76,13 +80,26 @@ public final class FoodMemoryEvents {
         }
 
         event.getLevel().playSound(null, event.getPos(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.9F, 1.2F);
-        player.displayClientMessage(Component.translatable("message.foodmemory.recorded", recent.size()).withStyle(ChatFormatting.GOLD), true);
+        player.displayClientMessage(Component.translatable("message.foodmemory.recorded", recent.size(), consumeCount).withStyle(ChatFormatting.GOLD), true);
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
     }
 
     private static boolean isBookshelf(BlockState state) {
         return state.is(Blocks.BOOKSHELF) || state.is(Blocks.CHISELED_BOOKSHELF) || state.is(BlockTags.ENCHANTMENT_POWER_PROVIDER);
+    }
+
+    private static boolean isExpectedConsumeItem(ItemStack off, ResourceLocation consumeId) {
+        if (off.isEmpty()) return false;
+        return BuiltInRegistries.ITEM.getKey(off.getItem()).equals(consumeId);
+    }
+
+    private static Component getConsumeItemName(ResourceLocation consumeId) {
+        Item item = BuiltInRegistries.ITEM.get(consumeId);
+        if (item == null || item == net.minecraft.world.item.Items.AIR) {
+            return Component.literal(consumeId.toString());
+        }
+        return item.getDescription();
     }
 
     private static List<ItemStack> collectRecentFoods(ServerPlayer player, FoodPlayerData foodData, int limit) {
