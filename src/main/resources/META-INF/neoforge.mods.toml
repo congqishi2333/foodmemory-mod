@@ -5,7 +5,8 @@ license="MIT"
 [[mods]]
 modId="foodmemory"
 version="1.0.0"
-displayName="Food Memory"
+displayName="往食回忆"
+logoFile="golden_feather.png"
 authors="Yu"
 description='''
 Use a Golden Feather and paper on a bookshelf to record recent eaten foods into a Past Memory item, then restore missing foods later to regain food diversity.
