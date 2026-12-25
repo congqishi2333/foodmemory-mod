@@ -1,4 +1,4 @@
-﻿package com.yu.foodmemory;
+package com.yu.foodmemory;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;

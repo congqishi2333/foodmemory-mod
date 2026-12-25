@@ -1,4 +1,4 @@
-﻿# Food Memory（往食回忆）
+# Food Memory（往食回忆）
 
 一个用于 **Minecraft 1.21.1 + NeoForge** 的附属小模组，配合 **Spice of Life: Onion (SOL Onion)** 使用。  
 它不会直接恢复“进度值/里程碑快照”，而是把记录下来的食物重新补回 SOL Onion 的食物记录，从而恢复多样性。
